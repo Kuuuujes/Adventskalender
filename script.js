@@ -3,14 +3,8 @@ const dialog = document.querySelector('#surprise');
 const modalMedia = document.querySelector('#modal-media');
 const imageViewer = document.querySelector('#image-viewer');
 const fullscreenImage = document.querySelector('#fullscreen-image');
-const dateLockToggle = document.querySelector('#date-lock-toggle');
 const CALENDAR_YEAR = 2026;
-
-try {
-  dateLockToggle.checked = localStorage.getItem('advent-date-lock') === 'true';
-} catch {
-  dateLockToggle.checked = false;
-}
+let dateLockEnabled = true;
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -51,7 +45,7 @@ function updateDoorStates() {
   calendar.querySelectorAll('.door').forEach(button => {
     const day = Number(button.dataset.day);
     const releaseDate = new Date(CALENDAR_YEAR, 11, day);
-    const locked = dateLockToggle.checked && today < releaseDate;
+    const locked = dateLockEnabled && today < releaseDate;
     button.disabled = locked;
     button.classList.toggle('door--locked', locked);
     button.setAttribute('aria-label', locked
@@ -144,13 +138,12 @@ function makeExternalLink(url, label) {
   return link;
 }
 
-dateLockToggle.addEventListener('change', () => {
-  try {
-    localStorage.setItem('advent-date-lock', String(dateLockToggle.checked));
-  } catch {
-    // The toggle still works for this page even when storage is unavailable.
+document.addEventListener('keydown', event => {
+  if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'u') {
+    event.preventDefault();
+    dateLockEnabled = !dateLockEnabled;
+    updateDoorStates();
   }
-  updateDoorStates();
 });
 
 document.querySelector('.close').addEventListener('click', () => dialog.close());
