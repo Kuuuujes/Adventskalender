@@ -1,9 +1,11 @@
 [
   {
     "title": "Danny im Chaos",
-    "embed": "https://itch.io/embed/5394215?bg_color=1E0601&fg_color=FEDAD2&link_color=966F1D&border_color=723b2f",
     "url": "https://mrkujes.itch.io/danny-im-chaos",
-    "author": "kujes"
+    "author": "kujes",
+    "image": "assets/images/danny-im-chaos.png",
+    "imageAlt": "Eine Person blickt auf eine brennende Stadt.",
+    "label": "Danny im Chaos auf itch.io öffnen"
   },
   {
     "title": "Lofi Musik zum chillen und Inferno planen",
