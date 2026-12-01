@@ -6,6 +6,98 @@ const fullscreenImage = document.querySelector('#fullscreen-image');
 const CALENDAR_YEAR = 2026;
 let dateLockEnabled = true;
 
+const snowCanvas = document.querySelector('#snow');
+const snowContext = snowCanvas.getContext('2d', { alpha: true });
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let snowflakes = [];
+let snowFrame = 0;
+let previousSnowFrame = 0;
+let snowTime = 0;
+let snowWidth = 0;
+let snowHeight = 0;
+
+function resizeSnow() {
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  snowWidth = window.innerWidth;
+  snowHeight = window.innerHeight;
+  snowCanvas.width = Math.round(snowWidth * pixelRatio);
+  snowCanvas.height = Math.round(snowHeight * pixelRatio);
+  snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+  const flakeCount = Math.max(120, Math.min(320, Math.round(snowWidth * snowHeight / 5000)));
+  snowflakes = Array.from({ length: flakeCount }, () => makeSnowflake(true));
+  drawSnow();
+}
+
+function makeSnowflake(scatterVertically = false) {
+  return {
+    x: Math.random() * snowWidth,
+    y: scatterVertically ? Math.random() * snowHeight : -Math.random() * snowHeight,
+    radius: 0.7 + Math.random() * 2.3,
+    speed: 12 + Math.random() * 30,
+    drift: 5 + Math.random() * 17,
+    wind: -3 + Math.random() * 6,
+    phase: Math.random() * Math.PI * 2,
+    swaySpeed: 0.4 + Math.random() * 1.1,
+    opacity: 0.25 + Math.random() * 0.65,
+  };
+}
+
+function drawSnow() {
+  snowContext.clearRect(0, 0, snowWidth, snowHeight);
+  for (const flake of snowflakes) {
+    snowContext.beginPath();
+    snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+    snowContext.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+    snowContext.fill();
+  }
+}
+
+function animateSnow(timestamp) {
+  if (document.hidden || reducedMotion.matches) {
+    snowFrame = 0;
+    previousSnowFrame = 0;
+    return;
+  }
+
+  const delta = previousSnowFrame ? Math.min((timestamp - previousSnowFrame) / 1000, 0.05) : 0;
+  previousSnowFrame = timestamp;
+  snowTime += delta;
+
+  for (const flake of snowflakes) {
+    flake.y += flake.speed * delta;
+    flake.x += (flake.wind + Math.sin(snowTime * flake.swaySpeed + flake.phase) * flake.drift) * delta;
+    if (flake.x < -flake.radius) flake.x = snowWidth + flake.radius;
+    if (flake.x > snowWidth + flake.radius) flake.x = -flake.radius;
+    if (flake.y > snowHeight + flake.radius) Object.assign(flake, makeSnowflake());
+  }
+
+  drawSnow();
+  snowFrame = window.requestAnimationFrame(animateSnow);
+}
+
+function startSnow() {
+  if (!reducedMotion.matches && !document.hidden && !snowFrame) {
+    snowFrame = window.requestAnimationFrame(animateSnow);
+  }
+}
+
+function stopSnow() {
+  if (snowFrame) window.cancelAnimationFrame(snowFrame);
+  snowFrame = 0;
+  previousSnowFrame = 0;
+}
+
+resizeSnow();
+startSnow();
+window.addEventListener('resize', resizeSnow);
+document.addEventListener('visibilitychange', () => document.hidden ? stopSnow() : startSnow());
+reducedMotion.addEventListener('change', () => {
+  stopSnow();
+  resizeSnow();
+  startSnow();
+});
+
 function getYouTubeId(url) {
   if (!url) return null;
   try {
