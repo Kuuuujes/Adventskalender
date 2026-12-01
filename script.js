@@ -8,7 +8,6 @@ let dateLockEnabled = true;
 
 const snowCanvas = document.querySelector('#snow');
 const snowContext = snowCanvas.getContext('2d', { alpha: true });
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let snowflakes = [];
 let snowFrame = 0;
 let previousSnowFrame = 0;
@@ -54,7 +53,7 @@ function drawSnow() {
 }
 
 function animateSnow(timestamp) {
-  if (document.hidden || reducedMotion.matches) {
+  if (document.hidden) {
     snowFrame = 0;
     previousSnowFrame = 0;
     return;
@@ -77,7 +76,7 @@ function animateSnow(timestamp) {
 }
 
 function startSnow() {
-  if (!reducedMotion.matches && !document.hidden && !snowFrame) {
+  if (!document.hidden && !snowFrame) {
     snowFrame = window.requestAnimationFrame(animateSnow);
   }
 }
@@ -92,11 +91,6 @@ resizeSnow();
 startSnow();
 window.addEventListener('resize', resizeSnow);
 document.addEventListener('visibilitychange', () => document.hidden ? stopSnow() : startSnow());
-reducedMotion.addEventListener('change', () => {
-  stopSnow();
-  resizeSnow();
-  startSnow();
-});
 
 function getYouTubeId(url) {
   if (!url) return null;
