@@ -210,6 +210,8 @@ function openSurprise(day, surprise) {
     modalMedia.append(placeholder);
   }
 
+  if (surprise.descriptionBeforeMedia && description) modalMedia.before(copy);
+
   document.querySelector('#modal-author').textContent = `von ${surprise.author || 'Panikfee'}`;
   dialog.showModal();
 }

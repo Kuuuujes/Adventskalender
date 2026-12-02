@@ -13,10 +13,12 @@
     "author": "kujes"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
+    "title": "Gollum-Raten",
+    "description": "Wie gut kennt Fee ihre Community wirklich? Die Gollums beantworten vorab Fragen und schauen später live zu, wie Fee Hinweis für Hinweis rät, wer hinter welcher Antwort steckt.",
+    "url": "https://pf.rollofy.de/quiz/q/zwei-wahrheiten-eine-luege",
+    "author": "Rollo",
+    "label": "Hier mitmachen",
+    "descriptionBeforeMedia": true
   },
   {
     "title": "Titel",
