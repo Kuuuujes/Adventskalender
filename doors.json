@@ -27,66 +27,140 @@
     "author": "arg_andi"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
     "title": "Bonsai",
     "image": "assets/images/bonsai-rohware.jpg",
     "imageAlt": "Vier junge Bäumchen in kleinen Töpfen – Bonsai-Rohlinge.",
-    "description": "Da ihr ja bald mit eurem neuen Studio fertig seid, hab ich mir gedacht: Als kleines Einweihungsgeschenk bekommt ihr einen Bonsai, den ich selbst gestalte.\n\nIch habe auch schon eine kleine Auswahl an jungen Bäumchen mit Potenzial ausgesucht. Manche sind schon grob in eine Richtung entwickelt, andere sind noch im absoluten Rohzustand (Bild 1).\n\nAber der Haken an der Sache ist: So etwas braucht natürlich Zeit – Zeit, die der Baum zum Wachsen braucht. Etwa ein Jahr, eher eineinhalb. Das ist natürlich eine verdammt lange Wartezeit.\n\nAls Überbrückung werde ich die Entwicklung der Bäumchen in irgendeiner Art und Weise im Discord dokumentieren.\n\nIch hoffe, ich konnte dir damit eine kleine Freude machen. Ich wünsche dir und allen Gollums noch eine schöne Weihnachtszeit.\n\nWir sehen uns im Stream, im Chat, wo auch immer.\n\nAdieu\n\nKnacki\n\nPS: Als kleinen Teaser habe ich noch ein paar Bilder von dem Baum, den ich mal für Bonjwa gemacht habe.\n\nPPS: Ja, ich weiß, der sah nicht so geil aus. Deiner wird viel schöner, versprochen.",
+    "description": "Da Ihr ja bald mit eurem neuen Studio fertig seid,\n\nhab ich mir gedacht:\n\nAls kleines Einweihungsgeschenk, bekommt´s du / ihr einen Bonsai, den ich selbst gestalte.\n\nIch habe auch schon eine kleine Auswahl an jungen Bäumchen ausgesucht, die Potenzial haben.\n\nManche sind schon grob in eine Richtung entwickelt, andere sind noch im absoluten Rohzustand. (Bild 1)\n\nDer Haken an der Sache ist, so was braucht natürlich Zeit - Zeit, die der Baum braucht, um zu wachsen.\n\nCa. ein Jahr, eher eineinhalb.\n\nDas ist natürlich eine verdammt lange Wartezeit.\n\nAls Überbrückung für diese Zeit werde ich die Entwicklung der Bäumchen in irgendeiner Art und Weise im Discord dokumentieren.\n\nHoffentlich konnte ich dir damit eine kleine Freude machen.\n\nIch wünsch dir, und allen Gollums noch ne schöne Weihnachtszeit.\n\nWir sehen uns im Stream,\n\nim Chat,\n\nwo auch immer.\n\nAdieu\n\nKnacki\n\nPS: als kleinen Teaser hab ich noch ein paar Bilder von dem Baum den ich mal für Bonjwa gemacht habe.",
     "url": "",
-    "author": "Knacki"
+    "author": "Knacki",
+    "gallery": [
+      {
+        "image": "assets/images/bonsai-progress/01.jpg",
+        "caption": "Mai 2018",
+        "alt": "Bonsai-Entwicklung im Mai 2018"
+      },
+      {
+        "image": "assets/images/bonsai-progress/02.jpg",
+        "caption": "Sommer 2018",
+        "alt": "Bonsai-Entwicklung im Sommer 2018"
+      },
+      {
+        "image": "assets/images/bonsai-progress/03.jpg",
+        "caption": "Oktober 2018",
+        "alt": "Bonsai-Entwicklung im Oktober 2018"
+      },
+      {
+        "image": "assets/images/bonsai-progress/04.jpg",
+        "caption": "Dezember 2018",
+        "alt": "Bonsai-Entwicklung im Dezember 2018"
+      },
+      {
+        "image": "assets/images/bonsai-progress/05.jpg",
+        "caption": "Februar 2019",
+        "alt": "Bonsai-Entwicklung im Februar 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/06.jpg",
+        "caption": "Februar 2019",
+        "alt": "Bonsai-Entwicklung im Februar 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/07.jpg",
+        "caption": "Februar 2019",
+        "alt": "Bonsai-Entwicklung im Februar 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/08.jpg",
+        "caption": "Februar 2019",
+        "alt": "Bonsai-Entwicklung im Februar 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/09.jpg",
+        "caption": "März 2019",
+        "alt": "Bonsai-Entwicklung im März 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/10.jpg",
+        "caption": "Mai 2019",
+        "alt": "Bonsai-Entwicklung im Mai 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/11.jpg",
+        "caption": "Juli 2019",
+        "alt": "Bonsai-Entwicklung im Juli 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/12.jpg",
+        "caption": "Juli 2019",
+        "alt": "Bonsai-Entwicklung im Juli 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/13.jpg",
+        "caption": "Juli 2019",
+        "alt": "Bonsai-Entwicklung im Juli 2019"
+      },
+      {
+        "image": "assets/images/bonsai-progress/14.jpg",
+        "caption": "Juli 2019",
+        "alt": "Bonsai-Entwicklung im Juli 2019"
+      }
+    ],
+    "imageBeforeDescription": true,
+    "descriptionAfterGallery": "PPS: Ja ich weiß der sah nicht so geil aus - deiner wird viel schöner versprochen."
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
+  },
+  {
+    "title": "Titel",
+    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
+    "url": "",
+    "author": "Gollumopfer"
   },
   {
     "title": "Titel",
