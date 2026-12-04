@@ -3,6 +3,12 @@ const dialog = document.querySelector('#surprise');
 const modalMedia = document.querySelector('#modal-media');
 const imageViewer = document.querySelector('#image-viewer');
 const fullscreenImage = document.querySelector('#fullscreen-image');
+const viewerPrevious = document.querySelector('#image-viewer-previous');
+const viewerNext = document.querySelector('#image-viewer-next');
+const viewerCaption = document.querySelector('#image-viewer-caption');
+const viewerCount = document.querySelector('#image-viewer-count');
+let viewerImages = [];
+let viewerIndex = 0;
 const CALENDAR_YEAR = 2026;
 let dateLockEnabled = true;
 
@@ -141,7 +147,62 @@ function updateDoorStates() {
   });
 }
 
+function showViewerImage(index) {
+  viewerIndex = (index + viewerImages.length) % viewerImages.length;
+  const current = viewerImages[viewerIndex];
+  fullscreenImage.src = current.src;
+  fullscreenImage.alt = current.alt || current.caption || '';
+  viewerCaption.textContent = current.caption || '';
+  viewerCount.textContent = `${viewerIndex + 1} / ${viewerImages.length}`;
+  viewerPrevious.hidden = viewerImages.length < 2;
+  viewerNext.hidden = viewerImages.length < 2;
+  viewerCount.hidden = viewerImages.length < 2;
+}
+
+function openImageViewer(images, index = 0) {
+  if (!images?.length) return;
+  viewerImages = images;
+  showViewerImage(index);
+  imageViewer.showModal();
+}
+
+function createImageGallery(images) {
+  if (!Array.isArray(images) || images.length === 0) return null;
+  const gallery = document.createElement('div');
+  gallery.className = 'modal-gallery';
+  gallery.setAttribute('aria-label', 'Bilderreihe zur Entwicklung des Bonsais');
+
+  images.forEach((item, index) => {
+    const figure = document.createElement('figure');
+    figure.className = 'modal-gallery-item';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'modal-image-trigger';
+    button.setAttribute('aria-label', `${item.caption || `Bild ${index + 1}`} im Vollbild öffnen`);
+
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = item.alt || item.caption || `Bonsai-Entwicklungsbild ${index + 1}`;
+    image.loading = 'lazy';
+    button.append(image);
+    button.addEventListener('click', () => openImageViewer(images.map(entry => ({
+      src: entry.image,
+      alt: entry.alt || entry.caption || '',
+      caption: entry.caption || '',
+    })), index));
+
+    const caption = document.createElement('figcaption');
+    caption.textContent = item.caption || `Bild ${index + 1}`;
+    figure.append(button, caption);
+    gallery.append(figure);
+  });
+
+  return gallery;
+}
+
 function openSurprise(day, surprise) {
+  document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery').forEach(element => element.remove());
+  modalMedia.after(document.querySelector('#modal-copy'));
   document.querySelector('#modal-day').textContent = `TÜRCHEN ${String(day).padStart(2, '0')}`;
   document.querySelector('#modal-title').textContent = surprise.title || `Türchen ${day}`;
 
@@ -161,11 +222,11 @@ function openSurprise(day, surprise) {
     image.src = surprise.image;
     image.alt = surprise.imageAlt || surprise.title || '';
     imageButton.append(image);
-    imageButton.addEventListener('click', () => {
-      fullscreenImage.src = surprise.image;
-      fullscreenImage.alt = image.alt;
-      imageViewer.showModal();
-    });
+    imageButton.addEventListener('click', () => openImageViewer([{
+      src: surprise.image,
+      alt: image.alt,
+      caption: surprise.title || '',
+    }]));
     modalMedia.append(imageButton);
 
     if (surprise.url) {
@@ -210,7 +271,21 @@ function openSurprise(day, surprise) {
     modalMedia.append(placeholder);
   }
 
-  if (surprise.descriptionBeforeMedia && description) modalMedia.before(copy);
+  if (surprise.descriptionBeforeMedia && description && !surprise.imageBeforeDescription) modalMedia.before(copy);
+
+  const gallery = createImageGallery(surprise.gallery);
+  if (gallery) {
+    if (!copy.hidden) copy.after(gallery);
+    else modalMedia.after(gallery);
+  }
+
+  if (surprise.descriptionAfterGallery) {
+    const afterGalleryCopy = document.createElement('p');
+    afterGalleryCopy.className = 'modal-copy modal-copy-after-gallery';
+    afterGalleryCopy.textContent = surprise.descriptionAfterGallery;
+    if (gallery) gallery.after(afterGalleryCopy);
+    else copy.after(afterGalleryCopy);
+  }
 
   document.querySelector('#modal-author').textContent = `von ${surprise.author || 'Panikfee'}`;
   dialog.showModal();
@@ -236,10 +311,26 @@ document.addEventListener('keydown', event => {
 
 document.querySelector('.close').addEventListener('click', () => dialog.close());
 document.querySelector('.image-viewer-close').addEventListener('click', () => imageViewer.close());
+viewerPrevious.addEventListener('click', () => showViewerImage(viewerIndex - 1));
+viewerNext.addEventListener('click', () => showViewerImage(viewerIndex + 1));
+imageViewer.addEventListener('keydown', event => {
+  if (viewerImages.length < 2) return;
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showViewerImage(viewerIndex - 1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showViewerImage(viewerIndex + 1);
+  }
+});
 imageViewer.addEventListener('click', event => {
   if (event.target === imageViewer) imageViewer.close();
 });
-imageViewer.addEventListener('close', () => fullscreenImage.removeAttribute('src'));
+imageViewer.addEventListener('close', () => {
+  fullscreenImage.removeAttribute('src');
+  viewerImages = [];
+  viewerIndex = 0;
+});
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
