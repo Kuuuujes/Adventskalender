@@ -122,7 +122,27 @@
   {
     "title": "So schwer ist es nicht",
     "url": "https://youtu.be/jaTr8NSVAyc",
-    "author": "kujes"
+    "author": "kujes",
+    "gallery": [
+      {
+        "image": "assets/images/Daisy.svg",
+        "caption": "Daisy",
+        "alt": "Vektorgrafik Daisy"
+      },
+      {
+        "image": "assets/images/Danny.svg",
+        "caption": "Danny",
+        "alt": "Vektorgrafik Danny"
+      },
+      {
+        "image": "assets/images/Sybille.svg",
+        "caption": "Sybille",
+        "alt": "Vektorgrafik Sybille"
+      }
+    ],
+    "galleryLabel": "Bonusbilder",
+    "description": "Und als kleiner Bonus für heute noch meine Desktop Hintergrundbilder:",
+    "descriptionSeparator": true
   },
   {
     "title": "Titel",

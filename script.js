@@ -166,11 +166,11 @@ function openImageViewer(images, index = 0) {
   imageViewer.showModal();
 }
 
-function createImageGallery(images) {
+function createImageGallery(images, label = 'Bildergalerie') {
   if (!Array.isArray(images) || images.length === 0) return null;
   const gallery = document.createElement('div');
   gallery.className = 'modal-gallery';
-  gallery.setAttribute('aria-label', 'Bilderreihe zur Entwicklung des Bonsais');
+  gallery.setAttribute('aria-label', label);
 
   images.forEach((item, index) => {
     const figure = document.createElement('figure');
@@ -201,7 +201,7 @@ function createImageGallery(images) {
 }
 
 function openSurprise(day, surprise) {
-  document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery').forEach(element => element.remove());
+  document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery, .modal-description-separator').forEach(element => element.remove());
   modalMedia.after(document.querySelector('#modal-copy'));
   document.querySelector('#modal-day').textContent = `TÜRCHEN ${String(day).padStart(2, '0')}`;
   document.querySelector('#modal-title').textContent = surprise.title || `Türchen ${day}`;
@@ -272,8 +272,13 @@ function openSurprise(day, surprise) {
   }
 
   if (surprise.descriptionBeforeMedia && description && !surprise.imageBeforeDescription) modalMedia.before(copy);
+  if (surprise.descriptionSeparator && description) {
+    const separator = document.createElement('hr');
+    separator.className = 'modal-description-separator';
+    copy.before(separator);
+  }
 
-  const gallery = createImageGallery(surprise.gallery);
+  const gallery = createImageGallery(surprise.gallery, surprise.galleryLabel || 'Bildergalerie');
   if (gallery) {
     if (!copy.hidden) copy.after(gallery);
     else modalMedia.after(gallery);
