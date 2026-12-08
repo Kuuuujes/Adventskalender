@@ -201,6 +201,7 @@ function createImageGallery(images, label = 'Bildergalerie') {
 }
 
 function openSurprise(day, surprise) {
+  dialog.classList.toggle('surprise--wide', Boolean(surprise.localEmbed));
   document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery, .modal-description-separator').forEach(element => element.remove());
   modalMedia.after(document.querySelector('#modal-copy'));
   document.querySelector('#modal-day').textContent = `TÜRCHEN ${String(day).padStart(2, '0')}`;
@@ -232,6 +233,16 @@ function openSurprise(day, surprise) {
     if (surprise.url) {
       modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Projekt öffnen'));
     }
+  } else if (surprise.localEmbed) {
+    const puzzleFrame = document.createElement('div');
+    puzzleFrame.className = 'local-puzzle-wrap';
+    const iframe = document.createElement('iframe');
+    iframe.className = 'local-puzzle';
+    iframe.src = surprise.localEmbed;
+    iframe.title = surprise.title || 'Eingebettetes Rätsel';
+    iframe.loading = 'lazy';
+    puzzleFrame.append(iframe);
+    modalMedia.append(puzzleFrame);
   } else if (surprise.embed) {
     const embedFrame = document.createElement('div');
     embedFrame.className = 'itch-embed-wrap';

@@ -146,9 +146,8 @@
   },
   {
     "title": "Detektivarbeit",
-    "url": "https://gollumdetektive2.netlify.app/",
-    "author": "kujes",
-    "label": "Hier mitmachen"
+    "localEmbed": "assets/crossword/index.html?v=3",
+    "author": "kujes"
   },
   {
     "title": "Titel",
