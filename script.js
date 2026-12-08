@@ -166,10 +166,10 @@ function openImageViewer(images, index = 0) {
   imageViewer.showModal();
 }
 
-function createImageGallery(images, label = 'Bildergalerie') {
+function createImageGallery(images, label = 'Bildergalerie', layout = '') {
   if (!Array.isArray(images) || images.length === 0) return null;
   const gallery = document.createElement('div');
-  gallery.className = 'modal-gallery';
+  gallery.className = `modal-gallery${layout ? ` modal-gallery--${layout}` : ''}`;
   gallery.setAttribute('aria-label', label);
 
   images.forEach((item, index) => {
@@ -200,9 +200,58 @@ function createImageGallery(images, label = 'Bildergalerie') {
   return gallery;
 }
 
+function loadPollEmbedScript() {
+  if (document.querySelector('[data-strawpoll-embed]')) return;
+  const script = document.createElement('script');
+  script.src = 'https://strawpoll.com/embed.js';
+  script.async = true;
+  script.dataset.strawpollEmbed = 'true';
+  document.head.append(script);
+}
+
+function createPollPanel(poll) {
+  if (!poll) return null;
+  const section = document.createElement('section');
+  section.className = 'modal-poll';
+  if (poll.embedUrl) {
+    try {
+      const embedUrl = new URL(poll.embedUrl);
+      if (embedUrl.protocol === 'https:' && ['strawpoll.com', 'www.strawpoll.com'].includes(embedUrl.hostname)) {
+        const frame = document.createElement('iframe');
+        frame.className = 'poll-embed';
+        frame.src = embedUrl.href;
+        frame.title = poll.question || 'Gemeinsame Abstimmung';
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'clipboard-write';
+        section.append(frame);
+        return section;
+      }
+    } catch {
+      // Until a valid StrawPoll embed URL is supplied, show the setup note below.
+    }
+  }
+
+  const note = document.createElement('p');
+  note.className = 'poll-pending';
+  note.textContent = 'Die gemeinsame Abstimmung wird vorbereitet. Die Ergebnisse bleiben für Teilnehmende verborgen.';
+  section.append(note);
+  if (Array.isArray(poll.options) && poll.options.length) {
+    const options = document.createElement('ul');
+    options.className = 'poll-options';
+    poll.options.forEach(option => {
+      const item = document.createElement('li');
+      item.textContent = option;
+      options.append(item);
+    });
+    section.append(options);
+  }
+  return section;
+}
+
 function openSurprise(day, surprise) {
   dialog.classList.toggle('surprise--wide', Boolean(surprise.localEmbed));
-  document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery, .modal-description-separator').forEach(element => element.remove());
+  document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery, .modal-description-separator, .modal-poll').forEach(element => element.remove());
   modalMedia.after(document.querySelector('#modal-copy'));
   document.querySelector('#modal-day').textContent = `TÜRCHEN ${String(day).padStart(2, '0')}`;
   document.querySelector('#modal-title').textContent = surprise.title || `Türchen ${day}`;
@@ -212,6 +261,7 @@ function openSurprise(day, surprise) {
   copy.textContent = description;
   copy.hidden = !description;
 
+  modalMedia.hidden = false;
   modalMedia.replaceChildren();
   if (surprise.image) {
     const imageButton = document.createElement('button');
@@ -275,12 +325,15 @@ function openSurprise(day, surprise) {
     modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Auf YouTube öffnen'));
   } else if (surprise.url) {
     modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Projekt öffnen'));
-  } else {
+  } else if (!surprise.gallery?.length && !surprise.poll) {
     const placeholder = document.createElement('div');
     placeholder.className = 'media-placeholder';
     placeholder.textContent = 'Bild / Video / Link';
     modalMedia.append(placeholder);
   }
+
+  const hasPrimaryMedia = Boolean(surprise.image || surprise.embed || surprise.localEmbed || surprise.url);
+  modalMedia.hidden = !hasPrimaryMedia && Boolean(surprise.gallery?.length || surprise.poll);
 
   if (surprise.descriptionBeforeMedia && description && !surprise.imageBeforeDescription) modalMedia.before(copy);
   if (surprise.descriptionSeparator && description) {
@@ -289,7 +342,7 @@ function openSurprise(day, surprise) {
     copy.before(separator);
   }
 
-  const gallery = createImageGallery(surprise.gallery, surprise.galleryLabel || 'Bildergalerie');
+  const gallery = createImageGallery(surprise.gallery, surprise.galleryLabel || 'Bildergalerie', surprise.galleryLayout || '');
   if (gallery) {
     if (!copy.hidden) copy.after(gallery);
     else modalMedia.after(gallery);
@@ -301,6 +354,13 @@ function openSurprise(day, surprise) {
     afterGalleryCopy.textContent = surprise.descriptionAfterGallery;
     if (gallery) gallery.after(afterGalleryCopy);
     else copy.after(afterGalleryCopy);
+  }
+
+  const pollPanel = createPollPanel(surprise.poll);
+  if (pollPanel) {
+    const lastContent = document.querySelector('.modal-copy-after-gallery') || gallery || copy;
+    lastContent.after(pollPanel);
+    if (surprise.poll?.embedUrl) loadPollEmbedScript();
   }
 
   document.querySelector('#modal-author').textContent = `von ${surprise.author || 'Panikfee'}`;
