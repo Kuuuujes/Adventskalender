@@ -146,14 +146,23 @@
   },
   {
     "title": "Detektivarbeit",
-    "localEmbed": "assets/crossword/index.html?v=3",
+    "localEmbed": "assets/crossword/index.html?v=4",
     "author": "kujes"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
+    "title": "RP-Spiel Abstimmung",
+    "description": "Ihr könnt mitentscheiden, welches größere Spielprojekt ich als Nächstes angehe!\n\nZur Wahl stehen ein Multiplayer-Brawler à la Super Smash Bros. mit den RP-Charakteren oder ein Spiel in Richtung Brotato – vollgepackt mit Insider-Items und anderen Anspielungen.",
+    "descriptionBeforeMedia": true,
+    "poll": {
+      "question": "Nächstes RP-Spiel Projekt?",
+      "options": [
+        "Multiplayer-Brawler mit den RP-Charakteren",
+        "Brotato-Style mit vielen Insider-Items"
+      ],
+      "resultsVisibility": "only_creator",
+      "embedUrl": "https://strawpoll.com/r/zB9avWx5?embed=1&transparent=1"
+    },
+    "author": "kujes"
   },
   {
     "title": "Titel",
