@@ -249,6 +249,238 @@ function createPollPanel(poll) {
   return section;
 }
 
+function formatAudioTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const total = Math.floor(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function createVolumeIcon(muted) {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+
+  const cone = document.createElementNS(svgNS, 'path');
+  cone.setAttribute('class', 'audio-icon-cone');
+  cone.setAttribute('d', 'M4 9.4h3.4L12 5.4v13.2l-4.6-4H4z');
+  svg.append(cone);
+
+  if (muted) {
+    ['M15.4 9.6 20 14.2', 'M20 9.6 15.4 14.2'].forEach(d => {
+      const cross = document.createElementNS(svgNS, 'path');
+      cross.setAttribute('class', 'audio-icon-stroke');
+      cross.setAttribute('d', d);
+      svg.append(cross);
+    });
+  } else {
+    ['M15.6 9.4a3.6 3.6 0 0 1 0 5.2', 'M18.2 6.8a7.2 7.2 0 0 1 0 10.4'].forEach(d => {
+      const wave = document.createElementNS(svgNS, 'path');
+      wave.setAttribute('class', 'audio-icon-stroke');
+      wave.setAttribute('d', d);
+      svg.append(wave);
+    });
+  }
+  return svg;
+}
+
+function createAudioPlayer(src, title, { onEnded } = {}) {
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-audio-wrap';
+
+  const audio = new Audio();
+  audio.className = 'modal-audio';
+  audio.preload = 'metadata';
+  audio.src = src;
+  audio.title = title;
+  audio.volume = 0.8;
+
+  const panel = document.createElement('div');
+  panel.className = 'audio-panel';
+  panel.dataset.playing = 'false';
+
+  const screen = document.createElement('div');
+  screen.className = 'audio-screen';
+
+  const live = document.createElement('span');
+  live.className = 'audio-live';
+  live.textContent = 'UKW';
+
+  const eq = document.createElement('span');
+  eq.className = 'audio-eq';
+  eq.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 5; i += 1) eq.append(document.createElement('span'));
+
+  const time = document.createElement('span');
+  time.className = 'audio-time';
+  time.textContent = '0:00 / 0:00';
+  time.setAttribute('aria-live', 'off');
+
+  screen.append(live, eq, time);
+
+  const controls = document.createElement('div');
+  controls.className = 'audio-controls';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'audio-toggle';
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.setAttribute('aria-label', 'Abspielen');
+  toggle.textContent = '►';
+
+  const seek = document.createElement('input');
+  seek.type = 'range';
+  seek.className = 'audio-seek';
+  seek.min = '0';
+  seek.max = '0';
+  seek.step = '0.1';
+  seek.value = '0';
+  seek.setAttribute('aria-label', 'Abspielposition');
+
+  const volume = document.createElement('input');
+  volume.type = 'range';
+  volume.className = 'audio-volume';
+  volume.min = '0';
+  volume.max = '1';
+  volume.step = '0.01';
+  volume.value = String(audio.volume);
+  volume.setAttribute('aria-label', 'Lautstärke');
+
+  const mute = document.createElement('button');
+  mute.type = 'button';
+  mute.className = 'audio-mute';
+  mute.setAttribute('aria-pressed', 'false');
+  mute.setAttribute('aria-label', 'Stummschalten');
+  mute.append(createVolumeIcon(false));
+
+  const updateTime = () => {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    seek.max = String(duration || 0);
+    if (seek.dataset.seeking !== 'true') {
+      seek.value = String(Math.min(audio.currentTime || 0, duration || 0));
+      const ratio = duration ? (audio.currentTime || 0) / duration : 0;
+      seek.style.setProperty('--fill', `${Math.min(100, ratio * 100)}%`);
+    }
+    time.textContent = `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(duration)}`;
+  };
+
+  const updatePlayState = () => {
+    const playing = !audio.paused && !audio.ended;
+    panel.dataset.playing = String(playing);
+    toggle.textContent = playing ? '❚❚' : '►';
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', playing ? 'Pausieren' : 'Abspielen');
+  };
+
+  const updateVolumeState = () => {
+    volume.value = String(audio.volume);
+    volume.style.setProperty('--fill', `${audio.volume * 100}%`);
+    const silent = audio.muted || audio.volume === 0;
+    mute.setAttribute('aria-pressed', String(audio.muted));
+    mute.setAttribute('aria-label', audio.muted ? 'Ton einschalten' : 'Stummschalten');
+    if (mute.dataset.muted !== String(silent)) {
+      mute.dataset.muted = String(silent);
+      mute.replaceChildren(createVolumeIcon(silent));
+    }
+  };
+
+  let hasFinished = false;
+  audio.addEventListener('ended', () => {
+    if (hasFinished) return;
+    hasFinished = true;
+    onEnded?.();
+  });
+
+  toggle.addEventListener('click', () => {
+    if (audio.paused || audio.ended) {
+      if (audio.ended) audio.currentTime = 0;
+      audio.play().catch(updatePlayState);
+    } else {
+      audio.pause();
+    }
+  });
+
+  seek.addEventListener('input', () => {
+    seek.dataset.seeking = 'true';
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    seek.style.setProperty('--fill', `${duration ? (Number(seek.value) / duration) * 100 : 0}%`);
+    time.textContent = `${formatAudioTime(Number(seek.value))} / ${formatAudioTime(duration)}`;
+  });
+  const commitSeek = () => {
+    delete seek.dataset.seeking;
+    audio.currentTime = Number(seek.value) || 0;
+    updateTime();
+  };
+  seek.addEventListener('change', commitSeek);
+  seek.addEventListener('pointerup', commitSeek);
+  seek.addEventListener('keyup', event => {
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) commitSeek();
+  });
+
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value);
+    audio.muted = false;
+    updateVolumeState();
+  });
+
+  mute.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    if (!audio.muted && audio.volume === 0) audio.volume = 0.6;
+    updateVolumeState();
+  });
+
+  audio.addEventListener('loadedmetadata', updateTime);
+  audio.addEventListener('durationchange', updateTime);
+  audio.addEventListener('timeupdate', updateTime);
+  audio.addEventListener('play', updatePlayState);
+  audio.addEventListener('pause', updatePlayState);
+  audio.addEventListener('ended', updatePlayState);
+  audio.addEventListener('volumechange', updateVolumeState);
+  audio.addEventListener('error', () => {
+    toggle.disabled = true;
+    mute.disabled = true;
+    volume.disabled = true;
+    time.textContent = 'Audio nicht verfügbar';
+  });
+
+  controls.append(toggle, seek, volume, mute);
+  panel.append(screen, controls);
+  wrap.append(audio, panel);
+  updateTime();
+  updateVolumeState();
+  updatePlayState();
+  return wrap;
+}
+
+const MYSTERY_AUTHOR = 'Unbekannter Gollum';
+
+function concealAuthor(authorElement) {
+  authorElement.classList.remove('modal-author--revealed');
+  authorElement.classList.add('modal-author--hidden');
+  authorElement.setAttribute('aria-live', 'polite');
+  authorElement.replaceChildren();
+  const label = document.createElement('span');
+  label.className = 'modal-author-label';
+  label.textContent = 'von';
+  const blurred = document.createElement('span');
+  blurred.className = 'modal-author-blur';
+  blurred.textContent = MYSTERY_AUTHOR;
+  blurred.setAttribute('aria-hidden', 'true');
+  const announcement = document.createElement('span');
+  announcement.className = 'screen-reader-only';
+  announcement.textContent = 'Absender noch unbekannt';
+  authorElement.append(label, blurred, announcement);
+}
+
+function revealAuthor(authorElement, author) {
+  if (!authorElement.classList.contains('modal-author--hidden')) return;
+  authorElement.classList.remove('modal-author--hidden');
+  authorElement.classList.add('modal-author--revealed');
+  authorElement.replaceChildren();
+  authorElement.textContent = `von ${author}`;
+}
+
 function openSurprise(day, surprise) {
   dialog.classList.toggle('surprise--wide', Boolean(surprise.localEmbed));
   document.querySelectorAll('.modal-gallery, .modal-copy-after-gallery, .modal-description-separator, .modal-poll').forEach(element => element.remove());
@@ -293,6 +525,18 @@ function openSurprise(day, surprise) {
     iframe.loading = 'lazy';
     puzzleFrame.append(iframe);
     modalMedia.append(puzzleFrame);
+  } else if (surprise.audio) {
+    const authorElement = document.querySelector('#modal-author');
+    const authorName = surprise.author || 'Panikfee';
+    const revealAfterEnd = Boolean(surprise.revealAuthorAfterEnd);
+    if (revealAfterEnd) concealAuthor(authorElement);
+    modalMedia.append(createAudioPlayer(surprise.audio, surprise.title || 'Audiodatei', {
+      onEnded: () => {
+        if (!revealAfterEnd) return;
+        revealAuthor(authorElement, authorName);
+        authorElement.classList.add('modal-author--pulse');
+      },
+    }));
   } else if (surprise.embed) {
     const embedFrame = document.createElement('div');
     embedFrame.className = 'itch-embed-wrap';
@@ -332,7 +576,7 @@ function openSurprise(day, surprise) {
     modalMedia.append(placeholder);
   }
 
-  const hasPrimaryMedia = Boolean(surprise.image || surprise.embed || surprise.localEmbed || surprise.url);
+  const hasPrimaryMedia = Boolean(surprise.image || surprise.audio || surprise.embed || surprise.localEmbed || surprise.url);
   modalMedia.hidden = !hasPrimaryMedia && Boolean(surprise.gallery?.length || surprise.poll);
 
   if (surprise.descriptionBeforeMedia && description && !surprise.imageBeforeDescription) modalMedia.before(copy);
@@ -363,7 +607,15 @@ function openSurprise(day, surprise) {
     if (surprise.poll?.embedUrl) loadPollEmbedScript();
   }
 
-  document.querySelector('#modal-author').textContent = `von ${surprise.author || 'Panikfee'}`;
+  const authorNode = document.querySelector('#modal-author');
+  if (surprise.audio && surprise.revealAuthorAfterEnd) {
+    if (!authorNode.classList.contains('modal-author--hidden')) {
+      authorNode.textContent = `von ${surprise.author || 'Panikfee'}`;
+    }
+  } else {
+    authorNode.classList.remove('modal-author--hidden', 'modal-author--revealed', 'modal-author--pulse');
+    authorNode.textContent = `von ${surprise.author || 'Panikfee'}`;
+  }
   dialog.showModal();
 }
 
@@ -411,6 +663,7 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  modalMedia.querySelectorAll('audio').forEach(audio => audio.pause());
   const active = document.activeElement;
   if (active && active.classList.contains('door')) active.focus();
 });

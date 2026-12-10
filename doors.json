@@ -165,10 +165,12 @@
     "author": "kujes"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
+    "title": "Odyssee auf UKW - Gollumedition",
+    "description": "Du findest auf dem Dachboden ein altes Radio, schaltest es ein und suchst nach Sendern",
+    "descriptionBeforeMedia": true,
+    "audio": "assets/audio/odyssee-auf-ukw-gollumedition.mp3",
+    "author": "Eternal_Darkness",
+    "revealAuthorAfterEnd": true
   },
   {
     "title": "Titel",
