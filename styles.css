@@ -65,3 +65,8 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:56px 28p
 .modal-author--pulse{animation:author-reveal .6s ease-out}
 @keyframes author-reveal{0%{opacity:0;transform:translateY(4px) scale(.97)}55%{opacity:1;transform:translateY(0) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.modal-author--revealed,.modal-author--pulse{animation:none}}
+
+.audio-download{margin-top:10px;text-align:center}
+.media-link--download{background:var(--mint);font-size:9px;padding:9px 13px;letter-spacing:.02em}
+.media-link--download:hover{background:var(--yellow)}
+.media-link--download span{font-size:12px;line-height:1}
