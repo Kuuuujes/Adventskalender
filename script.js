@@ -543,7 +543,7 @@ function openSurprise(day, surprise) {
         || 'audio.mp3';
       const downloadRow = document.createElement('div');
       downloadRow.className = 'audio-download';
-      downloadRow.append(makeDownloadLink(surprise.audio, filename, surprise.downloadLabel || 'Audio herunterladen'));
+      downloadRow.append(makeDownloadLink(surprise.audio, filename, surprise.downloadLabel || 'Download'));
       modalMedia.append(downloadRow);
     }
   } else if (surprise.embed) {
@@ -628,14 +628,14 @@ function openSurprise(day, surprise) {
   dialog.showModal();
 }
 
-function makeDownloadLink(url, filename, label = 'Audio herunterladen') {
+function makeDownloadLink(url, filename, label = 'Download') {
   const link = document.createElement('a');
   link.className = 'media-link media-link--download';
   link.href = url;
   link.download = filename || '';
   link.rel = 'noopener';
   link.innerHTML = `${label} <span aria-hidden="true">↓</span>`;
-  link.setAttribute('aria-label', `${label} (${filename || 'Audiodatei'})`);
+  link.setAttribute('aria-label', `${label}: ${filename || 'Audiodatei'}`);
   link.addEventListener('click', () => {
     document.querySelectorAll('#modal-media audio').forEach(audio => audio.pause());
   });
