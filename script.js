@@ -575,7 +575,6 @@ function openSurprise(day, surprise) {
     iframe.loading = 'lazy';
     videoFrame.append(iframe);
     modalMedia.append(videoFrame);
-    modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Auf YouTube öffnen'));
   } else if (surprise.url) {
     modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Projekt öffnen'));
   } else if (!surprise.gallery?.length && !surprise.poll) {
