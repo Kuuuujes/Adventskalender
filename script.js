@@ -537,6 +537,15 @@ function openSurprise(day, surprise) {
         authorElement.classList.add('modal-author--pulse');
       },
     }));
+    if (surprise.audioDownload !== false) {
+      const filename = surprise.audioFileName
+        || surprise.audio.split('/').pop().split('?')[0]
+        || 'audio.mp3';
+      const downloadRow = document.createElement('div');
+      downloadRow.className = 'audio-download';
+      downloadRow.append(makeDownloadLink(surprise.audio, filename, surprise.downloadLabel || 'Audio herunterladen'));
+      modalMedia.append(downloadRow);
+    }
   } else if (surprise.embed) {
     const embedFrame = document.createElement('div');
     embedFrame.className = 'itch-embed-wrap';
@@ -617,6 +626,20 @@ function openSurprise(day, surprise) {
     authorNode.textContent = `von ${surprise.author || 'Panikfee'}`;
   }
   dialog.showModal();
+}
+
+function makeDownloadLink(url, filename, label = 'Audio herunterladen') {
+  const link = document.createElement('a');
+  link.className = 'media-link media-link--download';
+  link.href = url;
+  link.download = filename || '';
+  link.rel = 'noopener';
+  link.innerHTML = `${label} <span aria-hidden="true">↓</span>`;
+  link.setAttribute('aria-label', `${label} (${filename || 'Audiodatei'})`);
+  link.addEventListener('click', () => {
+    document.querySelectorAll('#modal-media audio').forEach(audio => audio.pause());
+  });
+  return link;
 }
 
 function makeExternalLink(url, label) {
