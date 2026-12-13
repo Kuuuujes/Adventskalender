@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="400x400" href="assets/images/advent-icon.png?v=3">
   <meta name="description" content="24 Überraschungen bis Weihnachten.">
   <title>Panikfee-Adventskalender</title>
-  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
@@ -32,6 +32,12 @@
 
   <dialog class="image-viewer" id="image-viewer" aria-label="Bild in Vollbild">
     <button class="image-viewer-close" type="button" aria-label="Vollbild schließen">×</button>
+    <div class="image-viewer-zoom" role="group" aria-label="Bildzoom">
+      <button type="button" id="image-zoom-out" aria-label="Verkleinern" title="Verkleinern">−</button>
+      <span id="image-zoom-level" aria-live="polite">100%</span>
+      <button type="button" id="image-zoom-in" aria-label="Vergrößern" title="Vergrößern">+</button>
+      <button type="button" id="image-zoom-reset" aria-label="Zoom zurücksetzen" title="Zoom zurücksetzen">↺</button>
+    </div>
     <button class="image-viewer-nav image-viewer-previous" id="image-viewer-previous" type="button" aria-label="Vorheriges Bild" hidden>‹</button>
     <img id="fullscreen-image" alt="">
     <button class="image-viewer-nav image-viewer-next" id="image-viewer-next" type="button" aria-label="Nächstes Bild" hidden>›</button>
