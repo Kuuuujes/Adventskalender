@@ -7,6 +7,14 @@ const viewerPrevious = document.querySelector('#image-viewer-previous');
 const viewerNext = document.querySelector('#image-viewer-next');
 const viewerCaption = document.querySelector('#image-viewer-caption');
 const viewerCount = document.querySelector('#image-viewer-count');
+const zoomInButton = document.querySelector('#image-zoom-in');
+const zoomOutButton = document.querySelector('#image-zoom-out');
+const zoomResetButton = document.querySelector('#image-zoom-reset');
+const zoomLevel = document.querySelector('#image-zoom-level');
+let imageZoom = 1;
+let imagePanX = 0;
+let imagePanY = 0;
+let dragStart = null;
 let viewerImages = [];
 let viewerIndex = 0;
 const CALENDAR_YEAR = 2026;
@@ -147,8 +155,21 @@ function updateDoorStates() {
   });
 }
 
+function updateImageZoom() {
+  fullscreenImage.style.transform = `translate(${imagePanX}px, ${imagePanY}px) scale(${imageZoom})`;
+  fullscreenImage.classList.toggle('is-zoomed', imageZoom > 1);
+  zoomLevel.textContent = `${Math.round(imageZoom * 100)}%`;
+}
+
+function setImageZoom(value) {
+  imageZoom = Math.max(1, value);
+  if (imageZoom === 1) imagePanX = imagePanY = 0;
+  updateImageZoom();
+}
+
 function showViewerImage(index) {
   viewerIndex = (index + viewerImages.length) % viewerImages.length;
+  setImageZoom(1);
   const current = viewerImages[viewerIndex];
   fullscreenImage.src = current.src;
   fullscreenImage.alt = current.alt || current.caption || '';
@@ -663,7 +684,44 @@ document.querySelector('.close').addEventListener('click', () => dialog.close())
 document.querySelector('.image-viewer-close').addEventListener('click', () => imageViewer.close());
 viewerPrevious.addEventListener('click', () => showViewerImage(viewerIndex - 1));
 viewerNext.addEventListener('click', () => showViewerImage(viewerIndex + 1));
+zoomInButton.addEventListener('click', () => setImageZoom(imageZoom * 1.25));
+zoomOutButton.addEventListener('click', () => setImageZoom(imageZoom / 1.25));
+zoomResetButton.addEventListener('click', () => setImageZoom(1));
+imageViewer.addEventListener('wheel', event => {
+  if (!imageViewer.open || event.target !== fullscreenImage) return;
+  event.preventDefault();
+  setImageZoom(imageZoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15));
+}, { passive: false });
+fullscreenImage.addEventListener('dblclick', () => setImageZoom(imageZoom > 1 ? 1 : 2));
+fullscreenImage.addEventListener('pointerdown', event => {
+  if (imageZoom <= 1) return;
+  dragStart = { x: event.clientX - imagePanX, y: event.clientY - imagePanY };
+  fullscreenImage.setPointerCapture(event.pointerId);
+});
+fullscreenImage.addEventListener('pointermove', event => {
+  if (!dragStart) return;
+  imagePanX = event.clientX - dragStart.x;
+  imagePanY = event.clientY - dragStart.y;
+  updateImageZoom();
+});
+fullscreenImage.addEventListener('pointerup', () => { dragStart = null; });
+fullscreenImage.addEventListener('pointercancel', () => { dragStart = null; });
 imageViewer.addEventListener('keydown', event => {
+  if (event.key === '+' || event.key === '=') {
+    event.preventDefault();
+    setImageZoom(imageZoom * 1.25);
+    return;
+  }
+  if (event.key === '-') {
+    event.preventDefault();
+    setImageZoom(imageZoom / 1.25);
+    return;
+  }
+  if (event.key === '0') {
+    event.preventDefault();
+    setImageZoom(1);
+    return;
+  }
   if (viewerImages.length < 2) return;
   if (event.key === 'ArrowLeft') {
     event.preventDefault();
