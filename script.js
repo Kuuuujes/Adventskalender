@@ -542,6 +542,7 @@ function openSurprise(day, surprise) {
       downloadFileName: surprise.downloadFileName,
     }]));
     modalMedia.append(imageButton);
+    modalMedia.append(makeExternalLink(surprise.image, 'Bild in neuem Tab öffnen'));
 
     if (surprise.download) {
       const downloadRow = document.createElement('div');
