@@ -11,6 +11,8 @@ const zoomInButton = document.querySelector('#image-zoom-in');
 const zoomOutButton = document.querySelector('#image-zoom-out');
 const zoomResetButton = document.querySelector('#image-zoom-reset');
 const zoomLevel = document.querySelector('#image-zoom-level');
+const viewerDownload = document.querySelector('#image-viewer-download');
+const viewerOpenOriginal = document.querySelector('#image-viewer-open-original');
 let imageZoom = 1;
 let imagePanX = 0;
 let imagePanY = 0;
@@ -173,6 +175,12 @@ function showViewerImage(index) {
   const current = viewerImages[viewerIndex];
   fullscreenImage.src = current.src;
   fullscreenImage.alt = current.alt || current.caption || '';
+  viewerOpenOriginal.href = current.original || current.src;
+  viewerDownload.hidden = !current.download;
+  if (current.download) {
+    viewerDownload.href = current.download;
+    viewerDownload.download = current.downloadFileName || current.download.split('/').pop();
+  }
   viewerCaption.textContent = current.caption || '';
   viewerCount.textContent = `${viewerIndex + 1} / ${viewerImages.length}`;
   viewerPrevious.hidden = viewerImages.length < 2;
@@ -530,8 +538,21 @@ function openSurprise(day, surprise) {
       src: surprise.image,
       alt: image.alt,
       caption: surprise.title || '',
+      download: surprise.download,
+      downloadFileName: surprise.downloadFileName,
     }]));
     modalMedia.append(imageButton);
+
+    if (surprise.download) {
+      const downloadRow = document.createElement('div');
+      downloadRow.className = 'audio-download';
+      downloadRow.append(makeDownloadLink(
+        surprise.download,
+        surprise.downloadFileName || surprise.download.split('/').pop(),
+        surprise.downloadLabel || 'Bild herunterladen',
+      ));
+      modalMedia.append(downloadRow);
+    }
 
     if (surprise.url) {
       modalMedia.append(makeExternalLink(surprise.url, surprise.label || 'Projekt öffnen'));
@@ -655,7 +676,7 @@ function makeDownloadLink(url, filename, label = 'Download') {
   link.download = filename || '';
   link.rel = 'noopener';
   link.innerHTML = `${label} <span aria-hidden="true">↓</span>`;
-  link.setAttribute('aria-label', `${label}: ${filename || 'Audiodatei'}`);
+  link.setAttribute('aria-label', `${label}: ${filename || 'Datei'}`);
   link.addEventListener('click', () => {
     document.querySelectorAll('#modal-media audio').forEach(audio => audio.pause());
   });
