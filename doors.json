@@ -191,7 +191,10 @@
   },
   {
     "title": "Stream-Collage",
-    "description": "Alle Jahre wieder: die Stream-Collage! Zwanzig Minuten nach Streamstart, Segmentwechsel oder in den beliebtesten Clips aufgenommen und zufällig zu einem großen Bild zusammengewürfelt. Sucht eure Lieblingsmomente!"
+    "description": "Alle Jahre wieder: die Stream-Collage! Zwanzig Minuten nach Streamstart, Segmentwechsel oder in den beliebtesten Clips aufgenommen und zufällig zu einem großen Bild zusammengewürfelt. Sucht eure Lieblingsmomente!",
+    "author": "Rollo",
+    "image": "assets/images/collage-2026.avif",
+    "imageAlt": "Eine zufällig zusammengesetzte Collage aus Momenten der Streams."
   },
   {
     "title": "Titel",
