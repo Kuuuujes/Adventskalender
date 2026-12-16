@@ -212,6 +212,17 @@
     "imageAlt": "Eine Frau steht unter einer einzelnen Lampe und hält einen Baseballschläger in der Hand."
   },
   {
+    "title": "Zanni",
+    "author": "Walken",
+    "image": "assets/images/walken-zanni.png",
+    "imageAlt": "Eine kurzhaarige Person in dunkler Kleidung sitzt auf einer Steinbank unter einem warmen goldenen Licht."
+  },
+  {
+    "title": "Gollum-Rate 2",
+    "url": "https://pf.rollofy.de/quiz/",
+    "author": "Rollo"
+  },
+  {
     "title": "Moiras Vertretung",
     "url": "https://agrandi123.github.io/greatkatana/",
     "label": "Automat öffnen",
@@ -222,38 +233,26 @@
     "imageAlt": "Poster zu Moiras Vertretung: ein verschwommenes Porträt mit Fragezeichen in einem pinken Rahmen, darunter der Titel „Moiras Vertretung“."
   },
   {
+    "title": "De Vils Playground Update",
+    "embed": "https://itch.io/embed/3758434?bg_color=222222&fg_color=eeeeee&border_color=363636",
+    "url": "https://mrkujes.itch.io/de-vils-playground",
+    "author": "kujes",
+    "label": "De Vil's Playground auf itch.io öffnen"
+  },
+  {
     "title": "Lofi Musik zum chillen und Cypher-Sachen machen",
     "url": "https://youtu.be/_tknn9TT4mo",
     "author": "kujes"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
+    "title": "Limerick",
+    "description": "Eine Künstlerin names De Vil\n\nein Inferno ist das was sie will\n\ndoch joep reibt sich die Hände\n\nsein Weg zur Legende?\n\nso kam es zum ersten RP-Kill",
+    "author": "Goethe"
   },
   {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
-  },
-  {
-    "title": "Titel",
-    "description": "optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch. optionaler beschreibungstext blabalaba WOW toll auch.",
-    "url": "",
-    "author": "Gollumopfer"
+    "title": "Moira Hörbuch",
+    "url": "https://www.youtube.com/playlist?list=PLAVO4rY-Mxfo",
+    "label": "Playlist auf YouTube öffnen",
+    "author": "OhLIVEReal"
   }
 ]
