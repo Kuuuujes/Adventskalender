@@ -218,9 +218,12 @@
     "imageAlt": "Eine kurzhaarige Person in dunkler Kleidung sitzt auf einer Steinbank unter einem warmen goldenen Licht."
   },
   {
-    "title": "Gollum-Rate 2",
-    "url": "https://pf.rollofy.de/quiz/",
-    "author": "Rollo"
+    "title": "Gollum-Raten 2",
+    "description": "Zeig Fee deinen Download-Ordner, 700 Gigabyte Chaos inklusive! Irgendwo zwischen alten Installern und „final_final2.pdf“ versteckst du einen Hinweis auf dich. Findet sie ihn und errät, wem der Ordner gehört?",
+    "url": "https://pf.rollofy.de/quiz/q/mein-download-ordner",
+    "author": "Rollo",
+    "label": "Hier mitmachen",
+    "descriptionBeforeMedia": true
   },
   {
     "title": "Moiras Vertretung",
