@@ -227,11 +227,10 @@
   },
   {
     "title": "Odyssee auf UKW - Wein&Zuckerwatte",
-    "description": "Du drehst weiter am alten Radio, bleibst an einem neuen Sender hängen und hörst die zweite Ausgabe der Odyssee auf UKW.",
+    "description": "Du machst es dir an einem Sonntag gerade auf dem Dachboden gemütlich, mit Wein und Zuckerwatte. Und dann schaltest du das alte Radio wieder ein",
     "descriptionBeforeMedia": true,
     "audio": "assets/audio/Odyssee auf UKW - Wein&Zuckerwatte.mp3",
-    "author": "Darkness",
-    "revealAuthorAfterEnd": true
+    "author": "Eternal_Darkness"
   },
   {
     "title": "Moiras Vertretung",
