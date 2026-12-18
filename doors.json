@@ -226,6 +226,14 @@
     "descriptionBeforeMedia": true
   },
   {
+    "title": "Odyssee auf UKW - Wein&Zuckerwatte",
+    "description": "Du drehst weiter am alten Radio, bleibst an einem neuen Sender hängen und hörst die zweite Ausgabe der Odyssee auf UKW.",
+    "descriptionBeforeMedia": true,
+    "audio": "assets/audio/Odyssee auf UKW - Wein&Zuckerwatte.mp3",
+    "author": "Darkness",
+    "revealAuthorAfterEnd": true
+  },
+  {
     "title": "Moiras Vertretung",
     "url": "https://agrandi123.github.io/greatkatana/",
     "label": "Automat öffnen",
@@ -236,19 +244,14 @@
     "imageAlt": "Poster zu Moiras Vertretung: ein verschwommenes Porträt mit Fragezeichen in einem pinken Rahmen, darunter der Titel „Moiras Vertretung“."
   },
   {
-    "title": "De Vils Playground Update",
-    "embed": "https://itch.io/embed/3758434?bg_color=222222&fg_color=eeeeee&border_color=363636",
-    "author": "kujes"
-  },
-  {
     "title": "Lofi Musik zum chillen und Cypher-Sachen machen",
     "url": "https://youtu.be/_tknn9TT4mo",
     "author": "kujes"
   },
   {
-    "title": "Limerick",
-    "description": "Eine Künstlerin names De Vil\n\nein Inferno ist das was sie will\n\ndoch joep reibt sich die Hände\n\nsein Weg zur Legende?\n\nso kam es zum ersten RP-Kill",
-    "author": "Goethe"
+    "title": "De Vils Playground Update",
+    "embed": "https://itch.io/embed/3758434?bg_color=222222&fg_color=eeeeee&border_color=363636",
+    "author": "kujes"
   },
   {
     "title": "Moira Hörbuch",
